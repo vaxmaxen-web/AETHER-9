@@ -1,5 +1,4 @@
 
-
 name: AETHER-9 Android APK
 
 on:
@@ -34,7 +33,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -51,25 +50,13 @@ jobs:
         run: |
           sdkmanager --install \
             "platforms;android-35" \
-            "platforms;android-36" \
-            "build-tools;35.0.0" \
-            "build-tools;36.0.0"
+            "build-tools;35.0.0"
 
       - name: Install dependencies
         working-directory: ${{ env.PROJECT_DIR }}
         run: |
           npm install
-
-          CORE=$(node -p "require('./package.json').dependencies?.['@capacitor/core'] || require('./package.json').devDependencies?.['@capacitor/core'] || ''")
-
-          MAJOR=$(echo "$CORE" | sed -E 's/[^0-9]*([0-9]+).*/\1/')
-
-          if [ -z "$MAJOR" ]; then
-            echo "Capacitor core dependency not found"
-            exit 1
-          fi
-
-          npm install --no-save "@capacitor/android@$MAJOR" "@capacitor/cli@$MAJOR"
+          npm install --no-save @capacitor/core@^7 @capacitor/cli@^7 @capacitor/android@^7
 
       - name: Build web assets
         working-directory: ${{ env.PROJECT_DIR }}
@@ -94,4 +81,4 @@ jobs:
           path: ${{ env.PROJECT_DIR }}/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
 
-            
+
