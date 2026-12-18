@@ -40,7 +40,8 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
-
+- name: Accept Android SDK licenses
+  run: yes | sdkmanager --licenses
       - name: Install dependencies
         working-directory: ${{ env.PROJECT_DIR }}
         run: |
