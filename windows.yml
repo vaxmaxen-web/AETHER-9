@@ -1,0 +1,70 @@
+
+name: AETHER-9 Windows Build
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/windows.yml'
+      - 'Aether-9-Deep-Space-Survival-Project.zip'
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract game project
+        shell: pwsh
+        run: |
+          Expand-Archive -Path "Aether-9-Deep-Space-Survival-Project.zip" -DestinationPath "project" -Force
+
+          $pkg = Get-ChildItem -Path "project" -Filter "package.json" -Recurse | Select-Object -First 1
+
+          if (-not $pkg) {
+            Write-Error "package.json not found"
+            exit 1
+          }
+
+          "PROJECT_DIR=$($pkg.Directory.FullName)" >> $env:GITHUB_ENV
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check Electron files
+        working-directory: ${{ env.PROJECT_DIR }}
+        shell: pwsh
+        run: |
+          if (!(Test-Path "electron/main.cjs")) {
+            Write-Error "electron/main.cjs not found"
+            exit 1
+          }
+
+      - name: Install dependencies
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: |
+          npm install
+          npm install --save-dev electron electron-builder
+
+      - name: Build game
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: npm run build
+
+      - name: Prepare Windows packaging
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: npm pkg delete build.win.icon
+
+      - name: Create Windows EXE
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: npx electron-builder --win nsis portable
+
+      - name: Upload Windows files
+        uses: actions/upload-artifact@v4
+        with:
+          name: AETHER-9-WINDOWS
+          path: ${{ env.PROJECT_DIR }}/release/*.exe
+          if-no-files-found: error
