@@ -1,4 +1,5 @@
 
+
 name: AETHER-9 Android APK
 
 on:
@@ -20,11 +21,14 @@ jobs:
         run: |
           mkdir project
           unzip -q Aether-9-Deep-Space-Survival-Project.zip -d project
+
           FILE=$(find project -name package.json -print -quit)
+
           if [ -z "$FILE" ]; then
             echo "package.json not found"
             exit 1
           fi
+
           echo "PROJECT_DIR=$(dirname "$FILE")" >> "$GITHUB_ENV"
 
       - name: Setup Node.js
@@ -40,19 +44,23 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
-- name: Accept Android SDK licenses
-  run: yes | sdkmanager --licenses
+
+      - name: Accept Android SDK licenses
+        run: yes | sdkmanager --licenses
+
       - name: Install dependencies
         working-directory: ${{ env.PROJECT_DIR }}
         run: |
           npm install
-          CORE=$(node -p "require('./package.json').dependencies?.['@capacitor/core'] || require('./package.json').devDependencies?.['@capacitor/core'] || ''")
-          MAJOR=$(echo "$CORE" | sed -E 's/[^0-9]*([0-9]+).*/\1/')
-          if [ -z "$MAJOR" ]; then
-            echo "Capacitor core dependency not found"
+
+          CAP_VERSION=$(node -p "require('./node_modules/@capacitor/core/package.json').version")
+
+          if [ -z "$CAP_VERSION" ]; then
+            echo "Capacitor core version not found"
             exit 1
           fi
-          npm install --no-save "@capacitor/android@$MAJOR" "@capacitor/cli@$MAJOR"
+
+          npm install --no-save "@capacitor/android@$CAP_VERSION" "@capacitor/cli@$CAP_VERSION"
 
       - name: Build web assets
         working-directory: ${{ env.PROJECT_DIR }}
@@ -61,7 +69,10 @@ jobs:
       - name: Create Android project
         working-directory: ${{ env.PROJECT_DIR }}
         run: |
-          npx cap add android
+          if [ ! -d android ]; then
+            npx cap add android
+          fi
+
           npx cap sync android
 
       - name: Build APK
