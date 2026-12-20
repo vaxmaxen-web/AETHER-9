@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://vaxmaxen-web.github.io/AETHER-9/sitemap.xml
