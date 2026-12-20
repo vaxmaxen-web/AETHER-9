@@ -1,436 +1,69 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#050914">
-<meta name="description" content="AETHER-9: Deep Space Survival">
+<meta name="description" content="AETHER-9: Deep Space Survival — explore the unknown and survive beyond the stars.">
 <title>AETHER-9 | Deep Space Survival</title>
-
 <style>
-:root {
-  --bg: #050914;
-  --panel: #0c1628;
-  --line: rgba(155,190,230,.2);
-  --text: #eef5ff;
-  --muted: #a5b4c9;
-  --gold: #f4c64e;
-  --cyan: #73d9ef;
-}
-
-* { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Inter, Segoe UI, Arial, sans-serif;
-}
-
-a { color: inherit; text-decoration: none; }
-
-.wrap {
-  width: min(1120px, 92%);
-  margin: auto;
-}
-
-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 22px 0;
-}
-
-.brand {
-  font-weight: 900;
-  letter-spacing: .16em;
-}
-
-.brand span { color: var(--gold); }
-
-nav {
-  display: flex;
-  gap: 24px;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-nav a:hover { color: white; }
-
-.hero {
-  min-height: 650px;
-  display: grid;
-  place-items: center;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-  padding: 70px 0;
-  background: #07101f;
-}
-
-.hero:before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg,rgba(5,9,20,.5),rgba(5,9,20,.88)),
-    url('gameplay-1.jpg') center/cover;
-  filter: saturate(.9);
-  transform: scale(1.02);
-}
-
-.hero:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    ellipse at center,
-    transparent 5%,
-    rgba(5,9,20,.65) 85%
-  );
-  pointer-events: none;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 1;
-}
-
-.eyebrow {
-  color: var(--cyan);
-  letter-spacing: .3em;
-  font-size: 12px;
-  font-weight: 800;
-}
-
-h1 {
-  font-size: clamp(48px,10vw,108px);
-  line-height: .95;
-  margin: 20px 0 10px;
-  letter-spacing: .08em;
-  text-shadow: 0 0 35px rgba(115,217,239,.3);
-}
-
-.subtitle {
-  font-size: clamp(16px,2.5vw,24px);
-  letter-spacing: .2em;
-  color: var(--gold);
-  font-weight: 800;
-}
-
-.tagline {
-  color: #d0dced;
-  font-size: 17px;
-  margin: 25px auto 34px;
-  max-width: 560px;
-  line-height: 1.7;
-}
-
-.actions {
-  display: flex;
-  justify-content: center;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-
-.btn {
-  padding: 15px 24px;
-  border-radius: 6px;
-  font-weight: 800;
-  letter-spacing: .07em;
-  border: 1px solid var(--gold);
-  background: var(--gold);
-  color: #101521;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  transition: .2s;
-}
-
-.btn:hover {
-  transform: translateY(-3px);
-  filter: brightness(1.08);
-}
-
-.btn.secondary {
-  background: rgba(7,16,31,.7);
-  color: var(--text);
-  border-color: var(--line);
-}
-
-section { padding: 76px 0; }
-
-.section-kicker {
-  color: var(--cyan);
-  font-size: 11px;
-  letter-spacing: .25em;
-  font-weight: 800;
-}
-
-h2 {
-  font-size: clamp(28px,5vw,44px);
-  margin: 12px 0 18px;
-}
-
-.intro {
-  color: var(--muted);
-  max-width: 680px;
-  line-height: 1.8;
-}
-
-.about {
-  background: rgba(12,22,40,.72);
-  border-block: 1px solid var(--line);
-}
-
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 16px;
-  margin-top: 30px;
-}
-
-.shot {
-  margin: 0;
-  aspect-ratio: 16/9;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  overflow: hidden;
-  background: #0b1526;
-  box-shadow: 0 12px 35px rgba(0,0,0,.25);
-}
-
-.shot img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform .35s;
-}
-
-.shot:hover img { transform: scale(1.035); }
-
-.download-grid {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 18px;
-  margin-top: 32px;
-}
-
-.download-card {
-  background: linear-gradient(
-    145deg,
-    rgba(18,37,64,.9),
-    rgba(8,17,32,.96)
-  );
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 28px;
-}
-
-.platform {
-  font-size: 12px;
-  color: var(--cyan);
-  letter-spacing: .2em;
-  font-weight: 800;
-}
-
-.download-card h3 {
-  font-size: 25px;
-  margin: 12px 0;
-}
-
-.download-card p {
-  color: var(--muted);
-  line-height: 1.7;
-}
-
-.download-card .btn { margin-top: 12px; }
-
-footer {
-  padding: 32px 0 40px;
-  text-align: center;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-footer strong {
-  color: var(--gold);
-  letter-spacing: .08em;
-}
-
-@media(max-width:700px) {
-  nav {
-    gap: 12px;
-    font-size: 11px;
-  }
-
-  .hero { min-height: 560px; }
-
-  .download-grid,
-  .gallery {
-    grid-template-columns: 1fr;
-  }
-
-  header { gap: 12px; }
-
-  .brand { font-size: 13px; }
-}
+:root{--bg:#050914;--panel:#0c1628;--line:rgba(155,190,230,.2);--text:#eef5ff;--muted:#a5b4c9;--gold:#f4c64e;--cyan:#73d9ef}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}.brand{font-weight:900;letter-spacing:.16em}.brand span{color:var(--gold)}
+nav{display:flex;gap:24px;color:var(--muted);font-size:13px}nav a:hover{color:white}
+.hero{min-height:650px;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;padding:70px 0;background:#07101f}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,9,20,.5),rgba(5,9,20,.82)),url('gameplay-1.jpg') center 42%/cover;filter:saturate(.9);transform:scale(1.02)}
+.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 5%,rgba(5,9,20,.65) 85%);pointer-events:none}
+.hero-content{position:relative;z-index:1}.eyebrow{color:var(--cyan);letter-spacing:.3em;font-size:12px;font-weight:800}
+h1{font-size:clamp(48px,10vw,108px);line-height:.95;margin:20px 0 10px;letter-spacing:.08em;text-shadow:0 0 35px rgba(115,217,239,.3)}
+.subtitle{font-size:clamp(16px,2.5vw,24px);letter-spacing:.2em;color:var(--gold);font-weight:800}
+.tagline{color:#d0dced;font-size:17px;margin:25px auto 34px;max-width:560px;line-height:1.7}
+.actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.btn{padding:15px 24px;border-radius:6px;font-weight:800;letter-spacing:.07em;border:1px solid var(--gold);background:var(--gold);color:#101521;display:inline-flex;align-items:center;gap:10px;transition:.2s}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.08)}.btn.secondary{background:rgba(7,16,31,.7);color:var(--text);border-color:var(--line)}
+section{padding:76px 0}.section-kicker{color:var(--cyan);font-size:11px;letter-spacing:.25em;font-weight:800}
+h2{font-size:clamp(28px,5vw,44px);margin:12px 0 18px}.intro{color:var(--muted);max-width:680px;line-height:1.8}
+.about{background:rgba(12,22,40,.72);border-block:1px solid var(--line)}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:30px}
+.shot{margin:0;aspect-ratio:16/9;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0b1526;box-shadow:0 12px 35px rgba(0,0,0,.25)}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}.shot:hover img{transform:scale(1.035)}
+.download-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:32px}
+.download-card{background:linear-gradient(145deg,rgba(18,37,64,.9),rgba(8,17,32,.96));border:1px solid var(--line);border-radius:12px;padding:28px}
+.platform{font-size:12px;color:var(--cyan);letter-spacing:.2em;font-weight:800}.download-card h3{font-size:25px;margin:12px 0}
+.download-card p{color:var(--muted);line-height:1.7;min-height:52px}.download-card .btn{margin-top:12px}
+footer{padding:32px 0 40px;text-align:center;color:var(--muted);font-size:13px}footer strong{color:var(--gold);letter-spacing:.08em}
+@media(max-width:700px){nav{gap:12px;font-size:11px}.hero{min-height:560px}.download-grid,.gallery{grid-template-columns:1fr}.download-card p{min-height:0}header{gap:12px}.brand{font-size:13px}}
 </style>
 </head>
-
 <body>
-
-<div class="wrap">
-<header>
-  <a class="brand" href="#">AETHER<span>-9</span></a>
-  <nav>
-    <a href="#about">ABOUT</a>
-    <a href="#screenshots">GALLERY</a>
-    <a href="#download">DOWNLOAD</a>
-  </nav>
-</header>
-</div>
-
+<div class="wrap"><header><a class="brand" href="#">AETHER<span>-9</span></a><nav><a href="#about">ABOUT</a><a href="#screenshots">GALLERY</a><a href="#download">DOWNLOAD</a></nav></header></div>
 <main>
-
-<section class="hero">
-<div class="hero-content wrap">
-  <div class="eyebrow">UNKNOWN SPACE. ONE MISSION.</div>
-
-  <h1>AETHER-9</h1>
-
-  <div class="subtitle">DEEP SPACE SURVIVAL</div>
-
-  <p class="tagline">
-    Beyond the edge of the known universe,
-    survival is the only rule.
-  </p>
-
-  <div class="actions">
-    <a class="btn" href="#download">
-      ↓ &nbsp; DOWNLOAD GAME
-    </a>
-
-    <a class="btn secondary" href="#about">
-      DISCOVER THE GAME
-    </a>
-  </div>
-</div>
-</section>
-
-<section class="about" id="about">
-<div class="wrap">
-  <div class="section-kicker">THE EXPERIENCE</div>
-
-  <h2>Survive the unknown.</h2>
-
-  <p class="intro">
-    Enter a mysterious science-fiction world,
-    explore dangerous facilities, manage your survival,
-    and face the unknown.
-    Your mission is far from over.
-  </p>
-</div>
-</section>
-
-<section id="screenshots">
-<div class="wrap">
-  <div class="section-kicker">IN-GAME LOOK</div>
-
-  <h2>Explore AETHER-9</h2>
-
-  <p class="intro">
-    Real gameplay captured directly from AETHER-9.
-  </p>
-
-  <div class="gallery">
-
-    <figure class="shot">
-      <img src="gameplay-1.jpg"
-      alt="AETHER-9 gameplay creature"
-      loading="lazy">
-    </figure>
-
-    <figure class="shot">
-      <img src="gameplay-2.jpg"
-      alt="AETHER-9 facility gameplay"
-      loading="lazy">
-    </figure>
-
-    <figure class="shot">
-      <img src="gameplay-3.jpg"
-      alt="AETHER-9 equipment gameplay"
-      loading="lazy">
-    </figure>
-
-    <figure class="shot">
-      <img src="gameplay-4.jpg"
-      alt="AETHER-9 machine gameplay"
-      loading="lazy">
-    </figure>
-
-  </div>
-</div>
-</section>
-
-<section class="about" id="download">
-<div class="wrap">
-
-  <div class="section-kicker">CHOOSE YOUR PLATFORM</div>
-
-  <h2>Ready to launch?</h2>
-
-  <p class="intro">
-    Choose your version and join the mission.
-  </p>
-
-  <div class="download-grid">
-
-    <article class="download-card">
-      <div class="platform">MOBILE EDITION</div>
-
-      <h3>ANDROID</h3>
-
-      <p>
-        Download the Android APK and install
-        AETHER-9 on your device.
-      </p>
-
-      <a class="btn" href="#">
-        ANDROID DOWNLOAD ↗
-      </a>
-    </article>
-
-    <article class="download-card">
-      <div class="platform">DESKTOP EDITION</div>
-
-      <h3>WINDOWS PC</h3>
-
-      <p>
-        Get the Windows build and play
-        AETHER-9 on your computer.
-      </p>
-
-      <a class="btn" href="#">
-        WINDOWS DOWNLOAD ↗
-      </a>
-    </article>
-
-  </div>
-</div>
-</section>
-
+<section class="hero"><div class="hero-content wrap">
+<div class="eyebrow">UNKNOWN SPACE. ONE MISSION.</div><h1>AETHER-9</h1><div class="subtitle">DEEP SPACE SURVIVAL</div>
+<p class="tagline">Beyond the edge of the known universe, survival is the only rule.</p>
+<div class="actions"><a class="btn" href="#download">↓ &nbsp; DOWNLOAD GAME</a><a class="btn secondary" href="#about">DISCOVER THE GAME</a></div>
+</div></section>
+<section class="about" id="about"><div class="wrap"><div class="section-kicker">THE EXPERIENCE</div><h2>Survive the unknown.</h2>
+<p class="intro">Enter a distant science-fiction world, explore the depths of space, and face the dangers waiting beyond the stars. Manage your survival, explore mysterious facilities, and uncover what lies ahead. Your mission is far from over.</p></div></section>
+<section id="screenshots"><div class="wrap"><div class="section-kicker">IN-GAME LOOK</div><h2>Explore AETHER-9</h2>
+<p class="intro">Real gameplay captured directly from AETHER-9.</p>
+<div class="gallery">
+<figure class="shot"><img src="gameplay-1.jpg" alt="AETHER-9 gameplay: mysterious green creature inside a facility" loading="lazy"></figure>
+<figure class="shot"><img src="gameplay-2.jpg" alt="AETHER-9 gameplay: interior corridor and security laser" loading="lazy"></figure>
+<figure class="shot"><img src="gameplay-3.jpg" alt="AETHER-9 gameplay: equipment inside the facility" loading="lazy"></figure>
+<figure class="shot"><img src="gameplay-4.jpg" alt="AETHER-9 gameplay: advanced machine in the facility" loading="lazy"></figure>
+</div></div></section>
+<section class="about" id="download"><div class="wrap"><div class="section-kicker">CHOOSE YOUR PLATFORM</div><h2>Ready to launch?</h2>
+<p class="intro">Download the official AETHER-9 release. Choose your platform below and begin your mission.</p>
+<div class="download-grid">
+<article class="download-card"><div class="platform">MOBILE EDITION</div><h3>ANDROID</h3><p>Download the Android package, extract the APK, and install AETHER-9 on your device.</p>
+<a class="btn" href="https://github.com/vaxmaxen-web/AETHER-9/releases/download/v1.0.0/AETHER-9-ANDROID-APK.zip">ANDROID DOWNLOAD ↗</a></article>
+<article class="download-card"><div class="platform">DESKTOP EDITION</div><h3>WINDOWS PC</h3><p>Download the Windows build, extract the ZIP archive, and launch the game on your PC.</p>
+<a class="btn" href="https://github.com/vaxmaxen-web/AETHER-9/releases/download/v1.0.0/AETHER-9-WINDOWS.zip">WINDOWS DOWNLOAD ↗</a></article>
+</div></div></section>
 </main>
-
-<footer>
-  © 2026 AETHER-9: DEEP SPACE SURVIVAL
-  <br><br>
-  <strong>Made by vax maxen</strong>
-</footer>
-
+<footer><div class="wrap">© 2026 AETHER-9: DEEP SPACE SURVIVAL<br><br><strong>Made by vax maxen</strong></div></footer>
 </body>
 </html>
